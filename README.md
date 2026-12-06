@@ -18,12 +18,81 @@ To develop a Django-based web application that performs CRUD (Create, Read, Upda
 10. Run the Django development server and perform all CRUD operations through the web browser.
 
 ## PROGRAM
+```
+math.html
 
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FWAD Project</title>
+</head>
+<body>
+
+    <h1 align="center">Churn Rate Calculator</h1>
+    <h2 align="center">Nandhini S (26016907)</h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <label>Initial Customers Count:</label>
+        <input type="number" name="InitCust" value="{{ ICC }}" required>
+        <br><br>
+
+        <label>Customers Lost Count:</label>
+        <input type="number" name="CustLost" value="{{ CLC }}" required>
+        <br><br>
+
+        <input type="submit" value="Calculate">
+        <br><br>
+
+        <label><b>Churn Rate:</b></label>
+        <input type="text" value="{{ churn_rate }}%" readonly>
+
+    </form>
+
+</body>
+</html>
+
+views.py
+
+
+from django.shortcuts import render
+def Churn_rate(request):
+    return render(request, 'myapp/math.html')
+
+def Churn_rate(request):
+    ICC = 0
+    CLC = 0
+    churn_rate = 0
+
+    if request.method == 'POST':
+        ICC = float(request.POST.get('InitCust', 0))
+        CLC = float(request.POST.get('CustLost', 0))
+
+        if ICC > 0:
+            churn_rate = (CLC / ICC) * 100
+
+    return render(request, 'myapp/math.html', {
+        'ICC': ICC,
+        'CLC': CLC,
+        'churn_rate': round(churn_rate, 2)
+    })
+
+urls.py
+
+from django.contrib import admin
+from django.urls import path
+from myapp import views
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('', views.Churn_rate, name='Churn_rate'),
+]
+```
 
 
 ## OUTPUT
-
-
+![alt text](<Screenshot 2026-12-06 184108.png>)
 
 ## RESULT
 
